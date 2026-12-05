@@ -53,6 +53,56 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:16px}.result{top:8px}}
 @media(max-width:360px){main{padding:7px}.card{padding:11px}.stepper{grid-template-columns:39px minmax(0,1fr) 39px;gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* 片手操作・ジャンプナビ */
+html{scroll-padding-top:16px}
+.jump-section{scroll-margin-top:14px}
+.stepper button{min-height:50px;height:50px;font-size:25px}
+input[type=number]{min-height:50px;font-size:19px}
+button,.stepper button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,.stepper button:focus-visible{outline:3px solid #f0b44d;outline-offset:2px}
+body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.mobile-dock{
+ position:fixed;z-index:50;left:0;right:0;bottom:0;
+ display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;
+ gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+ background:#ffffffed;border-top:1px solid #dce5e8;
+ box-shadow:0 -5px 20px #142e3818;backdrop-filter:blur(12px)
+}
+.mobile-dock button{min-width:0;min-height:48px;padding:7px 5px;font-size:12px;border-radius:12px}
+.mobile-dock .dock-main{background:#142e38}
+.mobile-dock button:disabled{opacity:.35}
+.dock-caption{display:block;font-size:9px;font-weight:500;opacity:.8;line-height:1.2}
+.toc-backdrop{
+ position:fixed;inset:0;z-index:60;background:#10242b66;
+ display:none;align-items:flex-end
+}
+.toc-backdrop.open{display:flex}
+.toc-sheet{
+ width:100%;max-height:min(78vh,680px);overflow:auto;
+ background:#f5f8f9;border-radius:20px 20px 0 0;
+ padding:12px 14px calc(18px + env(safe-area-inset-bottom));
+ box-shadow:0 -8px 30px #10242b30
+}
+.toc-grabber{width:38px;height:4px;border-radius:8px;background:#bdc9cd;margin:0 auto 12px}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.toc-head strong{font-size:16px}
+.toc-head button{min-height:40px;padding:7px 13px}
+.toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toc-link{
+ display:flex;align-items:center;gap:9px;text-align:left;
+ min-height:54px;padding:9px 11px;background:#fff;color:#20323a;
+ border:1px solid #dce5e8;border-radius:12px;font-size:13px
+}
+.toc-link:active{background:#dff2ef}
+.toc-num{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:9px;background:#e4f2ef;color:#087f75;font-weight:800}
+.toc-link.active{border-color:#087f75;background:#eaf7f4}
+.toc-progress{font-size:11px;color:#65747c;margin:0 0 10px}
+@media(min-width:760px){
+ .mobile-dock{left:50%;right:auto;width:min(680px,calc(100% - 32px));transform:translateX(-50%);border:1px solid #dce5e8;border-bottom:0;border-radius:16px 16px 0 0}
+ .toc-sheet{width:min(720px,100%);margin:0 auto;border-radius:20px 20px 0 0}
+}
+
 </style>
 </head>
 <body>
@@ -61,7 +111,7 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 <p>実戦中の片手入力に対応｜入力値はこのブラウザに自動保存</p>
 </header>
 <main>
-<section class="card result">
+<section class="card result jump-section" id="result">
 <h2>設定推測結果</h2>
 <div class="top" id="top">データ入力待ち</div>
 <div class="mutedwhite" id="summary">実戦データを入力すると自動更新</div>
@@ -69,7 +119,7 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 <div class="mutedwhite" id="basis"></div>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="basic">
 <h2>基本初当たりデータ</h2>
 <div class="grid">
 <div class="field"><label for="games">通常時ゲーム数</label><input id="games" type="number" min="0" step="1" value="0"></div>
@@ -80,13 +130,13 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 <p class="hint">各回数は通常時ゲーム数に対する初当たり。実際にカウントした回数を入力してください。</p>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="rare">
 <h2>レア役からのBZ当選率</h2>
 <p class="hint">状態別に成立回数とBZ当選回数を入力。超高確中の強レア役など、全設定共通で当選濃厚となる契機は判別対象から除外してください。</p>
 <div id="rare"></div>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="cycles">
 <h2>オトモ潜水艇・規定周期</h2>
 <div class="grid">
 <div class="field"><label>1周期でCZ到達した回数</label><input id="cy1" type="number" min="0" value="0"></div>
@@ -103,7 +153,7 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 <div class="note">周期回数の合計とCZ種別の合計は、同じ到達イベントを数えている場合に一致させてください。</div>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="direct">
 <h2>猛焔一閃直撃</h2>
 <div class="grid">
 <div class="field"><label>通常時ゲーム数</label><input type="text" value="基本初当たりデータと共通" disabled style="width:100%;padding:12px;border:1px solid #cbd6da;border-radius:10px;background:#f5f7f8"></div>
@@ -112,7 +162,7 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 <div class="note">実質直撃確率（設定1〜6：1/16281.7、1/14875.5、1/12788.0、1/8702.1、1/6351.2、1/4263.1）でポアソン近似します。ほかの項目との重複カウントに注意してください。</div>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="table">
 <h2>BZシナリオ・テーブル</h2>
 <div class="grid">
 <div class="field"><label>BZシナリオE以上示唆回数（バハリ緑以上）</label><input id="scE" type="number" min="0" value="0"></div>
@@ -125,13 +175,13 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 <div class="note warning">二重計上を避けるため、シナリオE以上の入力がある場合はテーブル1/7を計算対象から外します。</div>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="quests">
 <h2>クエスト成功期待度</h2>
 <p class="hint">クエスト発展回数と、そのうちATに成功した回数を入力してください。</p>
 <div id="quests" class="grid"></div>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="hints">
 <h2>設定示唆・確定演出</h2>
 <h3>AT終了画面：高設定期待度UP</h3>
 <div class="grid">
@@ -153,7 +203,7 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 <div class="note">例：銅トロフィー・222枚OVERは設定2以上、銀・456枚OVERは設定3以上、金は設定4以上、紅葉柄・555枚OVERは設定5以上、虹・666枚OVERは設定6濃厚。否定演出は該当する設定を除外します。複数回出ても「以上」の条件として扱います。</div>
 </section>
 
-<section class="card">
+<section class="card jump-section" id="data">
 <h2>データ管理</h2>
 <div class="actions">
 <button id="exportBtn" type="button">入力データを書き出す</button>
@@ -166,6 +216,22 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
 
 <footer>計算方式：設定1〜6の事前確率を各1/6とし、入力された観測値の尤度を掛け合わせて正規化する簡易ベイズ推定です。独立でない要素の重複計上を避けるよう注意してください。未公表値は補完せず、対象外にします。結果は設定を断定するものではありません。</footer>
 </main>
+
+
+<div class="mobile-dock" role="navigation" aria-label="入力ナビゲーション">
+  <button class="secondary" id="tocOpen" type="button">☰ 目次<span class="dock-caption">入力項目へ移動</span></button>
+  <button class="secondary" id="prevSection" type="button">↑ 前へ<span class="dock-caption">前の項目</span></button>
+  <button class="dock-main" id="resultJump" type="button">推測結果<span class="dock-caption">いつでも確認</span></button>
+  <button class="secondary" id="nextSection" type="button">↓ 次へ<span class="dock-caption">次の項目</span></button>
+</div>
+<div class="toc-backdrop" id="tocBackdrop" aria-hidden="true">
+  <div class="toc-sheet" role="dialog" aria-modal="true" aria-label="入力項目の目次">
+    <div class="toc-grabber"></div>
+    <div class="toc-head"><strong>入力項目へジャンプ</strong><button class="secondary" id="tocClose" type="button">閉じる ✕</button></div>
+    <p class="toc-progress" id="tocProgress">入力項目を選んでください</p>
+    <div class="toc-grid" id="tocGrid"></div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -286,8 +352,72 @@ document.querySelectorAll('input[type="number"]').forEach(input=>{
   input.dispatchEvent(new Event('change',{bubbles:true}));
  };
  minus.addEventListener('click',()=>change(-step));plus.addEventListener('click',()=>change(step));
+ // 長押しで連続入力（通常の1タップ動作はそのまま）
+ [[minus,-step],[plus,step]].forEach(([btn,delta])=>{
+  let holdTimer=null,repeatTimer=null;
+  const stop=()=>{clearTimeout(holdTimer);clearInterval(repeatTimer);holdTimer=null;repeatTimer=null;};
+  btn.addEventListener('pointerdown',()=>{
+   holdTimer=setTimeout(()=>{repeatTimer=setInterval(()=>change(delta),115);},420);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
+ });
  input.setAttribute('inputmode','numeric');
 });
+
+// 目次・前後移動：片手で入力セクションを移動できるようにする
+const navSections = [
+ ['result','推測結果'],['basic','基本初当たり'],['rare','レア役からのBZ'],['cycles','規定周期・CZ種別'],
+ ['direct','猛焔一閃直撃'],['table','BZシナリオ・テーブル'],['quests','クエスト成功期待度'],
+ ['hints','設定示唆・確定演出'],['data','データ管理']
+];
+let currentSection = 'result';
+const tocBackdrop = $('tocBackdrop');
+$('tocGrid').innerHTML = navSections.map((item,i)=>
+ `<button class="toc-link" type="button" data-target="${item[0]}"><span class="toc-num">${i+1}</span><span>${item[1]}</span></button>`
+).join('');
+function goSection(id){
+ const target=$(id);
+ if(!target)return;
+ target.scrollIntoView({behavior:'smooth',block:'start'});
+ currentSection=id;
+ closeToc();
+ updateNavState();
+}
+function closeToc(){
+ tocBackdrop.classList.remove('open');
+ tocBackdrop.setAttribute('aria-hidden','true');
+}
+function updateNavState(){
+ const idx=Math.max(0,navSections.findIndex(x=>x[0]===currentSection));
+ $('prevSection').disabled=idx===0;
+ $('nextSection').disabled=idx===navSections.length-1;
+ $('tocProgress').textContent=`${idx+1} / ${navSections.length}　${navSections[idx][1]}`;
+ document.querySelectorAll('.toc-link').forEach(b=>b.classList.toggle('active',b.dataset.target===currentSection));
+}
+$('tocOpen').addEventListener('click',()=>{
+ tocBackdrop.classList.add('open');tocBackdrop.setAttribute('aria-hidden','false');updateNavState();
+});
+$('tocClose').addEventListener('click',closeToc);
+tocBackdrop.addEventListener('click',e=>{if(e.target===tocBackdrop)closeToc();});
+$('tocGrid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-target]');if(b)goSection(b.dataset.target);
+});
+$('resultJump').addEventListener('click',()=>goSection('result'));
+$('prevSection').addEventListener('click',()=>{
+ const i=navSections.findIndex(x=>x[0]===currentSection);if(i>0)goSection(navSections[i-1][0]);
+});
+$('nextSection').addEventListener('click',()=>{
+ const i=navSections.findIndex(x=>x[0]===currentSection);if(i<navSections.length-1)goSection(navSections[i+1][0]);
+});
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+  if(visible.length){currentSection=visible[0].target.id;updateNavState();}
+ },{rootMargin:'-15% 0px -65% 0px',threshold:[0,.1,.25,.5]});
+ navSections.forEach(([id])=>{const el=$(id);if(el)observer.observe(el);});
+}
+updateNavState();
+
 try{const old=JSON.parse(localStorage.getItem('mhSunbreakData')||'{}');load(old);}catch(e){compute();}
 </script>
 </body>
