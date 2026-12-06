@@ -7,418 +7,136 @@
 <title>モンハンサンブレイク 設定推測</title>
 <style>
 :root{--bg:#f1f5f6;--card:#fff;--ink:#17252c;--muted:#65747c;--teal:#087f75;--teal2:#dff2ef;--line:#dce5e8;--navy:#142e38}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
-header{background:var(--navy);color:white;padding:18px 16px 15px}
-header h1{font-size:19px;line-height:1.4;margin:0 0 5px}
-header p{font-size:11px;color:#c7d7dc;margin:0}
-main{max-width:850px;margin:auto;padding:10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px;box-shadow:0 2px 9px #142e3808}
-h2{font-size:15px;margin:0 0 12px}
-h2:before{content:"";display:inline-block;width:5px;height:17px;background:var(--teal);border-radius:4px;margin-right:8px;vertical-align:-3px}
-h3{font-size:13px;color:#176d64;margin:13px 0 8px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.field{min-width:0}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;line-height:1.4}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;line-height:1.5;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:#fff;padding:17px 15px}header h1{font-size:19px;margin:0 0 4px}header p{font-size:11px;color:#c7d7dc;margin:0}
+main{max-width:850px;margin:auto;padding:10px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:10px;box-shadow:0 2px 9px #142e3808}
+h2{font-size:15px;margin:0 0 12px}h2:before{content:"";display:inline-block;width:5px;height:17px;background:var(--teal);border-radius:4px;margin-right:8px;vertical-align:-3px}h3{font-size:13px;color:#176d64;margin:13px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
 .stepper{display:grid;grid-template-columns:43px minmax(0,1fr) 43px;gap:5px;align-items:center}
-input[type=number]{width:100%;min-width:0;min-height:45px;padding:8px 3px;border:1px solid #cbd6da;border-radius:10px;font-size:18px;font-weight:750;text-align:center;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
-input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.stepper button{height:45px;padding:0;border:1px solid #c8e4df;border-radius:10px;background:var(--teal2);color:#075e58;font-size:23px;font-weight:700;touch-action:manipulation}
-.stepper button:active{transform:scale(.96);background:#cceae5}
-input[type=checkbox]{width:auto;transform:scale(1.15);margin-right:7px}
-.check{font-size:13px;display:flex;align-items:center;margin:7px 0;color:var(--ink)}
+input[type=number]{width:100%;min-width:0;min-height:47px;padding:7px 3px;border:1px solid #cbd6da;border-radius:10px;font-size:18px;font-weight:750;text-align:center;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+.stepper button{height:47px;padding:0;border:1px solid #c8e4df;border-radius:10px;background:var(--teal2);color:#075e58;font-size:23px;font-weight:700;touch-action:manipulation}
 button{border:0;border-radius:10px;padding:11px 14px;background:var(--teal);color:#fff;font-weight:700;font-size:14px;min-height:43px;touch-action:manipulation}
-button.secondary{background:#e8eef1;color:#26343c}
-button.danger{background:#fff0ed;color:#a33d2d}
-button:active{transform:scale(.98)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.actions button{flex:1 1 135px}
-.hint,.small{font-size:11px;color:var(--muted)}
-.result{background:#102f38;color:white;position:sticky;top:0;z-index:10;box-shadow:0 5px 18px #102f3828}
-.result h2{color:white}
-.result h2:before{background:#59c8b8}
-.top{font-size:clamp(23px,6vw,30px);font-weight:850;line-height:1.25}
-.mutedwhite{font-size:11px;color:#c5d8dc;margin-top:5px}
-.bar{display:grid;grid-template-columns:47px minmax(0,1fr) 48px;gap:7px;align-items:center;margin:9px 0;font-size:12px}
-.track{height:13px;background:#ffffff26;border-radius:20px;overflow:hidden}
-.fill{height:100%;background:#59c8b8;border-radius:20px}
-details{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
-summary{font-weight:700;cursor:pointer;padding:5px 0;min-height:38px;display:flex;align-items:center}
-.note{background:#f2f7f7;border-radius:9px;padding:10px;font-size:11px;color:#485761;margin-top:9px}
-.warning{background:#fff2df;color:#754d12}
-.status{font-size:12px;padding:9px;border-radius:8px;background:#eaf5f2;color:#176d64;margin-top:9px}
-.save-state{font-size:11px;color:#64747b;margin-top:9px}
+button.secondary{background:#e8eef1;color:#26343c}button.danger{background:#fff0ed;color:#a33d2d}button:disabled{opacity:.35}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1 1 130px}
+.hint,.small{font-size:11px;color:var(--muted)}.note{background:#f2f7f7;border-radius:9px;padding:10px;font-size:11px;color:#485761;margin-top:9px}.warning{background:#fff2df;color:#754d12}
+.status{font-size:12px;padding:9px;border-radius:8px;background:#eaf5f2;color:#176d64;margin-top:9px}.save-state{font-size:11px;color:#64747b;margin-top:9px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;position:sticky;top:0;z-index:30;background:var(--bg);padding:5px 0 9px}
+.tabs button{border:1px solid var(--line);background:#fff;color:#30434b}.tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}
+.result{background:#102f38;color:white;position:sticky;top:58px;z-index:20;box-shadow:0 5px 18px #102f3828}.result h2{color:white}.result h2:before{background:#59c8b8}
+.top{font-size:clamp(23px,6vw,30px);font-weight:850;line-height:1.25}.mutedwhite{font-size:11px;color:#c5d8dc;margin-top:5px}
+.bar{display:grid;grid-template-columns:47px minmax(0,1fr) 48px;gap:7px;align-items:center;margin:9px 0;font-size:12px}.track{height:13px;background:#ffffff26;border-radius:20px;overflow:hidden}.fill{height:100%;background:#59c8b8;border-radius:20px}
+.metric{padding:10px 0;border-bottom:1px solid var(--line)}.metric:last-child{border-bottom:0}.metric-title{font-weight:700;font-size:13px}.metric-sub{font-size:11px;color:var(--muted);margin:3px 0 7px}
+table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:700}.best{font-weight:800;color:#087f75}.excluded{color:#a33d2d}
+details{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}summary{font-weight:700;cursor:pointer;padding:5px 0;min-height:38px}
 footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:16px}.result{top:8px}}
+.mobile-dock{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid #dce5e8;box-shadow:0 -5px 20px #142e3818;backdrop-filter:blur(12px)}
+.mobile-dock button{min-width:0;min-height:46px;padding:7px 5px;font-size:12px}.dock-caption{display:block;font-size:9px;font-weight:500;opacity:.8}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:16px}.result{top:65px}}
 @media(max-width:360px){main{padding:7px}.card{padding:11px}.stepper{grid-template-columns:39px minmax(0,1fr) 39px;gap:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-
-/* 片手操作・ジャンプナビ */
-html{scroll-padding-top:16px}
-.jump-section{scroll-margin-top:14px}
-.stepper button{min-height:50px;height:50px;font-size:25px}
-input[type=number]{min-height:50px;font-size:19px}
-button,.stepper button{ -webkit-tap-highlight-color:transparent }
-button:focus-visible,.stepper button:focus-visible{outline:3px solid #f0b44d;outline-offset:2px}
-body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-.mobile-dock{
- position:fixed;z-index:50;left:0;right:0;bottom:0;
- display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;
- gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
- background:#ffffffed;border-top:1px solid #dce5e8;
- box-shadow:0 -5px 20px #142e3818;backdrop-filter:blur(12px)
-}
-.mobile-dock button{min-width:0;min-height:48px;padding:7px 5px;font-size:12px;border-radius:12px}
-.mobile-dock .dock-main{background:#142e38}
-.mobile-dock button:disabled{opacity:.35}
-.dock-caption{display:block;font-size:9px;font-weight:500;opacity:.8;line-height:1.2}
-.toc-backdrop{
- position:fixed;inset:0;z-index:60;background:#10242b66;
- display:none;align-items:flex-end
-}
-.toc-backdrop.open{display:flex}
-.toc-sheet{
- width:100%;max-height:min(78vh,680px);overflow:auto;
- background:#f5f8f9;border-radius:20px 20px 0 0;
- padding:12px 14px calc(18px + env(safe-area-inset-bottom));
- box-shadow:0 -8px 30px #10242b30
-}
-.toc-grabber{width:38px;height:4px;border-radius:8px;background:#bdc9cd;margin:0 auto 12px}
-.toc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.toc-head strong{font-size:16px}
-.toc-head button{min-height:40px;padding:7px 13px}
-.toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.toc-link{
- display:flex;align-items:center;gap:9px;text-align:left;
- min-height:54px;padding:9px 11px;background:#fff;color:#20323a;
- border:1px solid #dce5e8;border-radius:12px;font-size:13px
-}
-.toc-link:active{background:#dff2ef}
-.toc-num{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:9px;background:#e4f2ef;color:#087f75;font-weight:800}
-.toc-link.active{border-color:#087f75;background:#eaf7f4}
-.toc-progress{font-size:11px;color:#65747c;margin:0 0 10px}
-@media(min-width:760px){
- .mobile-dock{left:50%;right:auto;width:min(680px,calc(100% - 32px));transform:translateX(-50%);border:1px solid #dce5e8;border-bottom:0;border-radius:16px 16px 0 0}
- .toc-sheet{width:min(720px,100%);margin:0 auto;border-radius:20px 20px 0 0}
-}
-
 </style>
 </head>
 <body>
-<header>
-<h1>モンスターハンターライズ：サンブレイク<br>設定推測ツール</h1>
-<p>実戦中の片手入力に対応｜入力値はこのブラウザに自動保存</p>
-</header>
+<header><h1>モンスターハンターライズ：サンブレイク<br>設定推測ツール</h1><p>スマホ片手入力対応｜入力値はこのブラウザに自動保存</p></header>
 <main>
-<section class="card result jump-section" id="result">
-<h2>設定推測結果</h2>
-<div class="top" id="top">データ入力待ち</div>
-<div class="mutedwhite" id="summary">実戦データを入力すると自動更新</div>
-<div id="bars"></div>
-<div class="mutedwhite" id="basis"></div>
+<div class="tabs" role="tablist"><button id="tabInput" class="active" role="tab" aria-selected="true">入力・最有力設定</button><button id="tabDetail" role="tab" aria-selected="false">推測根拠・詳細</button></div>
+<section id="inputPanel" class="panel active">
+<section class="card result" id="result"><h2>設定推測結果</h2><div class="top" id="top">データ入力待ち</div><div class="mutedwhite" id="summary">実戦データを入力すると自動更新</div><div id="bars"></div><div class="mutedwhite" id="basis"></div></section>
+<section class="card" id="basic"><h2>基本初当たりデータ</h2><div class="grid">
+<div class="field"><label>通常時ゲーム数</label><input id="games" type="number" min="0" value="0"></div>
+<div class="field"><label>BZ回数</label><input id="bz" type="number" min="0" value="0"></div>
+<div class="field"><label>アイルー福引回数</label><input id="fuk" type="number" min="0" value="0"></div>
+<div class="field"><label>AT初当たり回数</label><input id="at" type="number" min="0" value="0"></div></div><p class="hint">各回数は通常時ゲーム数に対する初当たり回数です。</p></section>
+<section class="card" id="rare"><h2>レア役からのBZ当選率</h2><p class="hint">状態別に成立回数とBZ当選回数を入力。全設定共通で当選濃厚の契機は除外してください。</p><div id="rareInputs"></div></section>
+<section class="card" id="cycles"><h2>規定周期・CZ種別</h2><div class="grid">
+<div class="field"><label>1周期CZ到達</label><input id="cy1" type="number" min="0" value="0"></div><div class="field"><label>2周期</label><input id="cy2" type="number" min="0" value="0"></div><div class="field"><label>3周期</label><input id="cy3" type="number" min="0" value="0"></div><div class="field"><label>4周期</label><input id="cy4" type="number" min="0" value="0"></div><div class="field"><label>5周期</label><input id="cy5" type="number" min="0" value="0"></div></div>
+<h3>規定周期到達時のCZ種別</h3><div class="grid"><div class="field"><label>BZだった回数</label><input id="cyBZ" type="number" min="0" value="0"></div><div class="field"><label>アイルー福引だった回数</label><input id="cyFuk" type="number" min="0" value="0"></div></div><div class="note">周期回数とCZ種別の合計は、同じ到達イベントを数えている場合に一致させてください。</div></section>
+<section class="card" id="direct"><h2>猛焔一閃直撃</h2><div class="field"><label>猛焔一閃直撃回数</label><input id="mou" type="number" min="0" value="0"></div><div class="note">通常時ゲーム数は基本初当たりデータと共通です。</div></section>
+<section class="card" id="table"><h2>BZシナリオ・テーブル</h2><div class="grid">
+<div class="field"><label>シナリオE以上示唆回数</label><input id="scE" type="number" min="0" value="0"></div><div class="field"><label>シナリオ判別できた総回数</label><input id="scN" type="number" min="0" value="0"></div>
+<div class="field"><label>AT間1回目・テーブル1回数</label><input id="tb1" type="number" min="0" value="0"></div><div class="field"><label>AT間1回目の判別可能回数</label><input id="tb1N" type="number" min="0" value="0"></div>
+<div class="field"><label>AT間3回目・テーブル7回数</label><input id="tb7" type="number" min="0" value="0"></div><div class="field"><label>AT間3回目の判別可能回数</label><input id="tb7N" type="number" min="0" value="0"></div></div><div class="note warning">シナリオE以上の入力がある場合、二重計上を避けるためテーブル1/7は計算対象から外します。</div></section>
+<section class="card" id="quests"><h2>クエスト成功期待度</h2><p class="hint">クエスト発展回数と、そのうちATに成功した回数を入力してください。</p><div id="questInputs" class="grid"></div></section>
+<section class="card" id="hints"><h2>設定示唆・確定演出</h2><h3>AT終了画面（記録用）</h3><div class="grid"><div class="field"><label>フィオレーネ＆アイルー（弱）</label><input id="screenWeak" type="number" min="0" value="0"></div><div class="field"><label>チッチェ＆アイルー＆ガルク（強）</label><input id="screenStrong" type="number" min="0" value="0"></div><div class="field"><label>終了画面総表示回数</label><input id="screenTotal" type="number" min="0" value="0"></div></div><div class="note">出現率の設定別数値が未登録のため、現状の推測計算には使用しません。</div>
+<h3>確定系・否定系演出</h3><div class="grid"><div class="field"><label>設定2以上濃厚</label><input id="min2" type="number" min="0" value="0"></div><div class="field"><label>設定3以上濃厚</label><input id="min3" type="number" min="0" value="0"></div><div class="field"><label>設定4以上濃厚</label><input id="min4" type="number" min="0" value="0"></div><div class="field"><label>設定5以上濃厚</label><input id="min5" type="number" min="0" value="0"></div><div class="field"><label>設定6濃厚</label><input id="min6" type="number" min="0" value="0"></div><div class="field"><label>設定2否定</label><input id="not2" type="number" min="0" value="0"></div><div class="field"><label>設定3否定</label><input id="not3" type="number" min="0" value="0"></div></div><div class="note">複数回出ても「以上」の条件として扱います。否定演出は該当設定を除外します。</div></section>
+<section class="card" id="data"><h2>データ管理</h2><div class="actions"><button id="exportBtn">入力データを書き出す</button><button class="secondary" id="importBtn">データを読み込む</button><button class="danger" id="resetBtn">全入力リセット</button><input id="file" type="file" accept="application/json" hidden></div><div class="save-state" id="saveState">入力内容はこのブラウザに自動保存されます。</div></section>
 </section>
-
-<section class="card jump-section" id="basic">
-<h2>基本初当たりデータ</h2>
-<div class="grid">
-<div class="field"><label for="games">通常時ゲーム数</label><input id="games" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="bz">BZ（ブレイクゾーン）回数</label><input id="bz" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="fuk">アイルー福引回数</label><input id="fuk" type="number" min="0" step="1" value="0"></div>
-<div class="field"><label for="at">AT初当たり回数</label><input id="at" type="number" min="0" step="1" value="0"></div>
-</div>
-<p class="hint">各回数は通常時ゲーム数に対する初当たり。実際にカウントした回数を入力してください。</p>
+<section id="detailPanel" class="panel">
+<section class="card"><h2>設定別の推定確率</h2><p class="hint">各設定の事前確率は16.7%。入力データの尤度を掛け合わせて事後確率を算出します。</p><div id="detailBars"></div></section>
+<section class="card"><h2>推測に使った計算結果</h2><p class="hint">各項目の「設定別スコア」は、その項目内で最も尤もらしい設定を0とした相対対数尤度です。0に近いほど、その項目の観測結果と整合します。</p><div id="evidence"></div></section>
+<section class="card"><h2>各設定の基準値・実測値</h2><div id="referenceTable"></div></section>
+<section class="card"><h2>計算上の注意</h2><div class="note">・設定推測は独立とみなした尤度の積による簡易ベイズ推定です。重複・相関する項目を同時に使うと確信度が過大になります。<br>・規定周期分布は設定が上がるほど単調に改善する指標ではありません。実際の設定別分布に基づき評価するため、設定3の推定確率が設定4・5を下回ることもあります。<br>・CZ種別は規定周期到達時のBZ/福引の構成比であり、CZ当選率そのものではありません。<br>・AT終了画面の弱/強は設定別出現率が未登録のため計算対象外です。<br>・結果は設定を断定するものではありません。</div></section>
 </section>
-
-<section class="card jump-section" id="rare">
-<h2>レア役からのBZ当選率</h2>
-<p class="hint">状態別に成立回数とBZ当選回数を入力。超高確中の強レア役など、全設定共通で当選濃厚となる契機は判別対象から除外してください。</p>
-<div id="rare"></div>
-</section>
-
-<section class="card jump-section" id="cycles">
-<h2>オトモ潜水艇・規定周期</h2>
-<div class="grid">
-<div class="field"><label>1周期でCZ到達した回数</label><input id="cy1" type="number" min="0" value="0"></div>
-<div class="field"><label>2周期</label><input id="cy2" type="number" min="0" value="0"></div>
-<div class="field"><label>3周期</label><input id="cy3" type="number" min="0" value="0"></div>
-<div class="field"><label>4周期</label><input id="cy4" type="number" min="0" value="0"></div>
-<div class="field"><label>5周期</label><input id="cy5" type="number" min="0" value="0"></div>
-</div>
-<h3>規定周期到達時のCZ種別</h3>
-<div class="grid">
-<div class="field"><label>BZだった回数</label><input id="cyBZ" type="number" min="0" value="0"></div>
-<div class="field"><label>アイルー福引だった回数</label><input id="cyFuk" type="number" min="0" value="0"></div>
-</div>
-<div class="note">周期回数の合計とCZ種別の合計は、同じ到達イベントを数えている場合に一致させてください。</div>
-</section>
-
-<section class="card jump-section" id="direct">
-<h2>猛焔一閃直撃</h2>
-<div class="grid">
-<div class="field"><label>通常時ゲーム数</label><input type="text" value="基本初当たりデータと共通" disabled style="width:100%;padding:12px;border:1px solid #cbd6da;border-radius:10px;background:#f5f7f8"></div>
-<div class="field"><label>猛焔一閃直撃回数</label><input id="mou" type="number" min="0" value="0"></div>
-</div>
-<div class="note">実質直撃確率（設定1〜6：1/16281.7、1/14875.5、1/12788.0、1/8702.1、1/6351.2、1/4263.1）でポアソン近似します。ほかの項目との重複カウントに注意してください。</div>
-</section>
-
-<section class="card jump-section" id="table">
-<h2>BZシナリオ・テーブル</h2>
-<div class="grid">
-<div class="field"><label>BZシナリオE以上示唆回数（バハリ緑以上）</label><input id="scE" type="number" min="0" value="0"></div>
-<div class="field"><label>シナリオ判別できた総回数</label><input id="scN" type="number" min="0" value="0"></div>
-<div class="field"><label>AT間1回目・テーブル1回数（青QUEST開始）</label><input id="tb1" type="number" min="0" value="0"></div>
-<div class="field"><label>AT間1回目の判別可能回数</label><input id="tb1N" type="number" min="0" value="0"></div>
-<div class="field"><label>AT間3回目・テーブル7回数（ATアイコン開始）</label><input id="tb7" type="number" min="0" value="0"></div>
-<div class="field"><label>AT間3回目の判別可能回数</label><input id="tb7N" type="number" min="0" value="0"></div>
-</div>
-<div class="note warning">二重計上を避けるため、シナリオE以上の入力がある場合はテーブル1/7を計算対象から外します。</div>
-</section>
-
-<section class="card jump-section" id="quests">
-<h2>クエスト成功期待度</h2>
-<p class="hint">クエスト発展回数と、そのうちATに成功した回数を入力してください。</p>
-<div id="quests" class="grid"></div>
-</section>
-
-<section class="card jump-section" id="hints">
-<h2>設定示唆・確定演出</h2>
-<h3>AT終了画面：高設定期待度UP</h3>
-<div class="grid">
-<div class="field"><label>フィオレーネ＆アイルー（弱）</label><input id="screenWeak" type="number" min="0" value="0"></div>
-<div class="field"><label>チッチェ＆アイルー＆ガルク（強）</label><input id="screenStrong" type="number" min="0" value="0"></div>
-<div class="field"><label>AT終了画面の総表示回数</label><input id="screenTotal" type="number" min="0" value="0"></div>
-</div>
-<div class="note">一部設定の出現率が未記載のため、弱・強画面は現状の推測計算には使用しません。数値は記録用です。</div>
-<h3>確定系・否定系演出</h3>
-<div class="grid">
-<div class="field"><label>設定2以上濃厚の演出回数</label><input id="min2" type="number" min="0" value="0"></div>
-<div class="field"><label>設定3以上濃厚の演出回数</label><input id="min3" type="number" min="0" value="0"></div>
-<div class="field"><label>設定4以上濃厚の演出回数</label><input id="min4" type="number" min="0" value="0"></div>
-<div class="field"><label>設定5以上濃厚の演出回数</label><input id="min5" type="number" min="0" value="0"></div>
-<div class="field"><label>設定6濃厚の演出回数</label><input id="min6" type="number" min="0" value="0"></div>
-<div class="field"><label>設定2否定の演出回数</label><input id="not2" type="number" min="0" value="0"></div>
-<div class="field"><label>設定3否定の演出回数</label><input id="not3" type="number" min="0" value="0"></div>
-</div>
-<div class="note">例：銅トロフィー・222枚OVERは設定2以上、銀・456枚OVERは設定3以上、金は設定4以上、紅葉柄・555枚OVERは設定5以上、虹・666枚OVERは設定6濃厚。否定演出は該当する設定を除外します。複数回出ても「以上」の条件として扱います。</div>
-</section>
-
-<section class="card jump-section" id="data">
-<h2>データ管理</h2>
-<div class="actions">
-<button id="exportBtn" type="button">入力データを書き出す</button>
-<button class="secondary" id="importBtn" type="button">データを読み込む</button>
-<button class="danger" id="resetBtn" type="button">全入力リセット</button>
-<input id="file" type="file" accept="application/json" hidden>
-</div>
-<div class="save-state" id="saveState">入力内容はこのブラウザに自動保存されます。</div>
-</section>
-
-<footer>計算方式：設定1〜6の事前確率を各1/6とし、入力された観測値の尤度を掛け合わせて正規化する簡易ベイズ推定です。独立でない要素の重複計上を避けるよう注意してください。未公表値は補完せず、対象外にします。結果は設定を断定するものではありません。</footer>
+<footer>計算方式：設定1〜6の事前確率を各1/6とし、観測値の尤度を掛け合わせて正規化する簡易ベイズ推定です。未公表値は補完せず、対象外にします。</footer>
 </main>
-
-
-<div class="mobile-dock" role="navigation" aria-label="入力ナビゲーション">
-  <button class="secondary" id="tocOpen" type="button">☰ 目次<span class="dock-caption">入力項目へ移動</span></button>
-  <button class="secondary" id="prevSection" type="button">↑ 前へ<span class="dock-caption">前の項目</span></button>
-  <button class="dock-main" id="resultJump" type="button">推測結果<span class="dock-caption">いつでも確認</span></button>
-  <button class="secondary" id="nextSection" type="button">↓ 次へ<span class="dock-caption">次の項目</span></button>
-</div>
-<div class="toc-backdrop" id="tocBackdrop" aria-hidden="true">
-  <div class="toc-sheet" role="dialog" aria-modal="true" aria-label="入力項目の目次">
-    <div class="toc-grabber"></div>
-    <div class="toc-head"><strong>入力項目へジャンプ</strong><button class="secondary" id="tocClose" type="button">閉じる ✕</button></div>
-    <p class="toc-progress" id="tocProgress">入力項目を選んでください</p>
-    <div class="toc-grid" id="tocGrid"></div>
-  </div>
-</div>
-
+<div class="mobile-dock"><button class="secondary" id="dockTop">入力トップ<span class="dock-caption">最有力設定</span></button><button class="secondary" id="dockDetails">詳細を見る<span class="dock-caption">推測根拠</span></button><button id="dockResult">推測結果<span class="dock-caption">入力タブへ</span></button></div>
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-const v=id=>Math.max(0,Number($(id)?.value||0));
-const weak=[.098,.105,.117,.141,.148,.164];
-const weakHi=[.332,.344,.359,.383,.402,.422];
-const weakX=[.668,.676,.695,.766,.773,.789];
-const strong=[.332,.344,.359,.383,.402,.422];
-const strongHi=[.668,.680,.695,.719,.742,.766];
+const $=id=>document.getElementById(id),v=id=>Math.max(0,Number($(id)?.value||0));
+const weak=[.098,.105,.117,.141,.148,.164],weakHi=[.332,.344,.359,.383,.402,.422],weakX=[.668,.676,.695,.766,.773,.789],strong=[.332,.344,.359,.383,.402,.422],strongHi=[.668,.680,.695,.719,.742,.766];
 const cycles=[[.200,.200,.200,.200,.200],[.203,.211,.207,.184,.195],[.207,.227,.215,.164,.188],[.223,.266,.230,.137,.145],[.234,.285,.238,.117,.125],[.250,.305,.250,.098,.098]];
-const czF=[.20,.215,.242,.281,.328,.395];
-const qNames=['QUEST（青）','QUEST（黄）','ライゼクス','セルレギオス','オロミドロ亜種','テオ・テスカトル'];
+const czF=[.20,.215,.242,.281,.328,.395],qNames=['QUEST（青）','QUEST（黄）','ライゼクス','セルレギオス','オロミドロ亜種','テオ・テスカトル'];
 const qP=[[.004,.016,.301,.449,.598,.750],[.004,.023,.309,.457,.605,.758],[.008,.031,.320,.469,.617,.766],[.016,.055,.355,.500,.664,.781],[.023,.066,.375,.547,.680,.789],[.031,.078,.398,.547,.695,.797]];
 const rareDefs=[['弱レア役・通常',weak],['弱レア役・高確',weakHi],['弱レア役・超高確',weakX],['強レア役・通常',strong],['強レア役・高確',strongHi]];
-$('rare').innerHTML=rareDefs.map((x,i)=>`<div><h3>${x[0]}</h3><div class="grid"><div class="field"><label>成立回数</label><input id="r${i}n" type="number" min="0" value="0"></div><div class="field"><label>BZ当選回数</label><input id="r${i}w" type="number" min="0" value="0"></div></div></div>`).join('');
-$('quests').innerHTML=qNames.map((x,i)=>`<div class="field"><label>${x} 発展回数</label><input id="q${i}n" type="number" min="0" value="0"></div><div class="field"><label>${x} AT成功回数</label><input id="q${i}w" type="number" min="0" value="0"></div>`).join('');
+$('rareInputs').innerHTML=rareDefs.map((x,i)=>`<div><h3>${x[0]}</h3><div class="grid"><div class="field"><label>成立回数</label><input id="r${i}n" type="number" min="0" value="0"></div><div class="field"><label>BZ当選回数</label><input id="r${i}w" type="number" min="0" value="0"></div></div></div>`).join('');
+$('questInputs').innerHTML=qNames.map((x,i)=>`<div class="field"><label>${x} 発展回数</label><input id="q${i}n" type="number" min="0" value="0"></div><div class="field"><label>${x} AT成功回数</label><input id="q${i}w" type="number" min="0" value="0"></div>`).join('');
 const ids=['games','bz','fuk','at','cy1','cy2','cy3','cy4','cy5','cyBZ','cyFuk','mou','scE','scN','tb1','tb1N','tb7','tb7N','screenWeak','screenStrong','screenTotal','min2','min3','min4','min5','min6','not2','not3',...rareDefs.flatMap((_,i)=>['r'+i+'n','r'+i+'w']),...qNames.flatMap((_,i)=>['q'+i+'n','q'+i+'w'])];
-
 function logChoose(n,k){let s=0;for(let i=1;i<=k;i++)s+=Math.log((n-i+1)/i);return s}
-function binomLL(n,k,p){if(!n)return 0;if(k>n)return -Infinity;p=Math.min(.999999,Math.max(.000001,p));return logChoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)}
+function binomLL(n,k,p){if(k>n)return -Infinity;if(!n)return 0;p=Math.min(.999999,Math.max(.000001,p));return logChoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)}
 function poissonLL(k,mean){if(mean<=0)return k===0?0:-Infinity;return k*Math.log(mean)-mean}
-
+let last={ll:Array(6).fill(Math.log(1/6)),probs:Array(6).fill(1/6),rows:[],metrics:[]};
 function compute(){
- try{
-  let ll=Array(6).fill(Math.log(1/6)),used=[];
-  const add=(name,fn)=>{let active=false;for(let s=0;s<6;s++){const z=fn(s);if(z!==0)active=true;ll[s]+=z;}if(active)used.push(name)};
-  const g=v('games');
-  if(g>0){
-   add('BZ初当たり',s=>poissonLL(v('bz'),g/[111.4,108.8,105.6,99.3,97.2,95.8][s]));
-   add('アイルー福引',s=>poissonLL(v('fuk'),g/[2290.1,2090.4,1821.1,1472.5,1219.3,976.4][s]));
-   add('AT初当たり',s=>poissonLL(v('at'),g/[349.9,337,319.8,283.6,264,242.3][s]));
-   add('猛焔一閃直撃',s=>poissonLL(v('mou'),g/[16281.7,14875.5,12788,8702.1,6351.2,4263.1][s]));
-  }
-  rareDefs.forEach((x,i)=>{const n=v('r'+i+'n'),k=v('r'+i+'w');if(n>0)add(x[0],s=>binomLL(n,k,x[1][s]));});
-  const cy=[1,2,3,4,5].map((_,i)=>v('cy'+(i+1))),total=cy.reduce((a,b)=>a+b,0);
-  if(total>0)add('規定周期分布',s=>cy.reduce((a,k,i)=>a+(k?k*Math.log(cycles[s][i]):0),0));
-  const cb=v('cyBZ'),cf=v('cyFuk'),ct=cb+cf;
-  if(ct>0)add('規定周期到達時CZ種別',s=>binomLL(ct,cf,czF[s]));
-  const sn=v('scN'),sk=v('scE'),t1n=v('tb1N'),t1=v('tb1'),t7n=v('tb7N'),t7=v('tb7');
-  if(sn>0)add('BZシナリオE以上',s=>binomLL(sn,sk,[.141,.164,.188,.226,.266,.306][s]));
-  else if(t1n+t7n>0)add('BZテーブル選択',s=>binomLL(t1n,t1,[.007,.010,.013,.019,.026,.033][s])+binomLL(t7n,t7,[.018,.026,.034,.048,.064,.080][s]));
-  qNames.forEach((name,i)=>{const n=v('q'+i+'n'),k=v('q'+i+'w');if(n>0)add(name+'成功率',s=>binomLL(n,k,qP[i][s]));});
-  const mins=[v('min2'),v('min3'),v('min4'),v('min5'),v('min6')],not2=v('not2'),not3=v('not3');
-  let minLevel=1;mins.forEach((x,i)=>{if(x>0)minLevel=Math.max(minLevel,i+2)});
-  const hasMin=mins.some(x=>x>0);
-  if(hasMin||not2||not3){
-   for(let s=0;s<6;s++){
-    if(hasMin&&s+1<minLevel)ll[s]=-Infinity;
-    if(not2&&s===1)ll[s]=-Infinity;
-    if(not3&&s===2)ll[s]=-Infinity;
-   }
-   used.push('確定・否定演出');
-  }
-  const m=Math.max(...ll);
-  if(!Number.isFinite(m)){
-   $('top').textContent='入力内容を確認してください';
-   $('summary').textContent='確定系・否定系の条件が矛盾している可能性があります。';
-   $('bars').innerHTML='';$('basis').textContent='';return;
-  }
-  let probs=ll.map(x=>Number.isFinite(x)?Math.exp(x-m):0),sum=probs.reduce((a,b)=>a+b,0);
-  probs=probs.map(x=>x/sum);
-  const order=[...probs.keys()].sort((a,b)=>probs[b]-probs[a]),best=order[0],second=order[1];
-  $('top').textContent=`設定${best+1}が最有力`;
-  $('summary').textContent=`推定 ${(probs[best]*100).toFixed(1)}% ｜ 次点：設定${second+1} ${(probs[second]*100).toFixed(1)}% ｜ 事前確率は各16.7%`;
-  $('bars').innerHTML=probs.map((p,s)=>`<div class="bar"><b>設定${s+1}</b><div class="track"><div class="fill" style="width:${(p*100).toFixed(2)}%"></div></div><span>${(p*100).toFixed(1)}%</span></div>`).join('');
-  $('basis').textContent=used.length?`計算に使用：${used.join('・')}`:'計算に使用できるデータがまだありません';
- }catch(err){$('top').textContent='計算エラー';$('summary').textContent=String(err);}
+ let ll=Array(6).fill(Math.log(1/6)),rows=[],metrics=[],used=[];
+ const add=(name,fn,metric=null)=>{let vals=Array.from({length:6},(_,s)=>fn(s));if(vals.some(x=>x!==0)){vals.forEach((x,s)=>ll[s]+=x);rows.push({name,vals});used.push(name);if(metric)metrics.push(metric)}};
+ const g=v('games');
+ if(g>0){
+  const refs=[111.4,108.8,105.6,99.3,97.2,95.8],obs=v('bz');add('BZ初当たり',s=>poissonLL(obs,g/refs[s]),{name:'BZ初当たり',observed:`${obs}回 / ${g}G`,refs:refs.map(x=>`1/${x}`)});
+  const fr=[2290.1,2090.4,1821.1,1472.5,1219.3,976.4],fo=v('fuk');add('アイルー福引',s=>poissonLL(fo,g/fr[s]),{name:'アイルー福引',observed:`${fo}回 / ${g}G`,refs:fr.map(x=>`1/${x}`)});
+  const ar=[349.9,337,319.8,283.6,264,242.3],ao=v('at');add('AT初当たり',s=>poissonLL(ao,g/ar[s]),{name:'AT初当たり',observed:`${ao}回 / ${g}G`,refs:ar.map(x=>`1/${x}`)});
+  const mr=[16281.7,14875.5,12788,8702.1,6351.2,4263.1],mo=v('mou');if(mo)add('猛焔一閃直撃',s=>poissonLL(mo,g/mr[s]),{name:'猛焔一閃直撃',observed:`${mo}回 / ${g}G`,refs:mr.map(x=>`1/${x}`)});
+ }
+ rareDefs.forEach((x,i)=>{const n=v('r'+i+'n'),k=v('r'+i+'w');if(n)add(x[0],s=>binomLL(n,k,x[1][s]),{name:x[0],observed:`${k}/${n}（${(100*k/n).toFixed(1)}%）`,refs:x[1].map(p=>(p*100).toFixed(1)+'%')})});
+ const cy=[1,2,3,4,5].map((_,i)=>v('cy'+(i+1))),ctotal=cy.reduce((a,b)=>a+b,0);
+ if(ctotal)add('規定周期分布',s=>cy.reduce((a,k,i)=>a+(k?k*Math.log(cycles[s][i]):0),0),{name:'規定周期分布',observed:cy.join(' / '),refs:cycles.map(a=>a.map(x=>(x*100).toFixed(1)+'%').join(' / '))});
+ const cb=v('cyBZ'),cf=v('cyFuk'),czt=cb+cf;
+ if(czt)add('規定周期到達時CZ種別',s=>binomLL(czt,cf,czF[s]),{name:'規定周期到達時CZ種別',observed:`福引 ${cf}/${czt}（${(100*cf/czt).toFixed(1)}%）`,refs:czF.map(x=>(100*x).toFixed(1)+'%')});
+ const sn=v('scN'),sk=v('scE'),t1n=v('tb1N'),t1=v('tb1'),t7n=v('tb7N'),t7=v('tb7');
+ if(sn)add('BZシナリオE以上',s=>binomLL(sn,sk,[.141,.164,.188,.226,.266,.306][s]),{name:'BZシナリオE以上',observed:`${sk}/${sn}`,refs:[.141,.164,.188,.226,.266,.306].map(x=>(100*x).toFixed(1)+'%')});
+ else if(t1n+t7n)add('BZテーブル選択',s=>binomLL(t1n,t1,[.007,.010,.013,.019,.026,.033][s])+binomLL(t7n,t7,[.018,.026,.034,.048,.064,.080][s]),{name:'BZテーブル選択',observed:`テーブル1 ${t1}/${t1n}・テーブル7 ${t7}/${t7n}`,refs:[1,2,3,4,5,6].map(s=>`T1 ${[.7,1,1.3,1.9,2.6,3.3][s-1]}% / T7 ${[1.8,2.6,3.4,4.8,6.4,8][s-1]}%`)});
+ qNames.forEach((name,i)=>{const n=v('q'+i+'n'),k=v('q'+i+'w');if(n)add(name+'成功率',s=>binomLL(n,k,qP[i][s]),{name:name+'成功率',observed:`${k}/${n}`,refs:qP[i].map(x=>(100*x).toFixed(1)+'%')})});
+ const mins=[v('min2'),v('min3'),v('min4'),v('min5'),v('min6')],not2=v('not2'),not3=v('not3');let minLevel=1;mins.forEach((x,i)=>{if(x>0)minLevel=Math.max(minLevel,i+2)});
+ if(mins.some(x=>x>0)||not2||not3){const constraint=Array.from({length:6},(_,s)=>{const excluded=(mins.some(x=>x>0)&&s+1<minLevel)||(not2&&s===1)||(not3&&s===2);return excluded?-Infinity:0});constraint.forEach((x,s)=>{if(!Number.isFinite(x))ll[s]=-Infinity});rows.push({name:'確定・否定演出',vals:constraint});used.push('確定・否定演出')}
+ const max=Math.max(...ll);
+ if(!Number.isFinite(max)){$('top').textContent='入力内容を確認してください';$('summary').textContent='確定系・否定系の条件が矛盾している可能性があります。';$('bars').innerHTML='';$('basis').textContent='';$('detailBars').innerHTML='';$('evidence').innerHTML='条件が矛盾しているため計算できません。';return}
+ let probs=ll.map(x=>Number.isFinite(x)?Math.exp(x-max):0),sum=probs.reduce((a,b)=>a+b,0);probs=probs.map(x=>x/sum);
+ const order=[0,1,2,3,4,5].sort((a,b)=>probs[b]-probs[a]),best=order[0],second=order[1];
+ $('top').textContent=`設定${best+1}が最有力`;$('summary').textContent=`推定 ${(probs[best]*100).toFixed(1)}% ｜ 次点：設定${second+1} ${(probs[second]*100).toFixed(1)}% ｜ 事前確率は各16.7%`;
+ const bars=probs.map((p,s)=>`<div class="bar"><b>設定${s+1}</b><div class="track"><div class="fill" style="width:${(p*100).toFixed(2)}%"></div></div><span>${(p*100).toFixed(1)}%</span></div>`).join('');
+ $('bars').innerHTML=bars;$('detailBars').innerHTML=bars;$('basis').textContent=used.length?`計算に使用：${used.join('・')}`:'計算に使用できるデータがまだありません';
+ last={ll,probs,rows,metrics};
+ renderEvidence();renderReferences();
 }
-
-function save(){
- try{
-  localStorage.setItem('mhSunbreakData',JSON.stringify(Object.fromEntries(ids.map(id=>[id,$(id).value]))));
-  $('saveState').textContent='✓ このブラウザに自動保存済み';
- }catch(e){$('saveState').textContent='自動保存できません。データを書き出して保存してください。';}
+function renderEvidence(){
+ const rows=last.rows;
+ if(!rows.length){$('evidence').innerHTML='<p class="hint">まだ計算対象の入力がありません。</p>';return}
+ $('evidence').innerHTML=rows.map(r=>{const m=Math.max(...r.vals.filter(Number.isFinite));return `<div class="metric"><div class="metric-title">${r.name}</div><table><thead><tr><th>設定</th>${[1,2,3,4,5,6].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody><tr><td>相対スコア</td>${r.vals.map(x=>`<td class="${!Number.isFinite(x)?'excluded':''}">${!Number.isFinite(x)?'除外':(x-m).toFixed(2)}</td>`).join('')}</tr></tbody></table></div>`}).join('');
 }
-function load(o){
- ids.forEach(id=>{if(o&&o[id]!==undefined)$(id).value=o[id]});
- compute();save();
+function renderReferences(){
+ const ms=last.metrics;if(!ms.length){$('referenceTable').innerHTML='<p class="hint">基準値を比較できる入力がありません。</p>';return}
+ $('referenceTable').innerHTML=ms.map(m=>`<div class="metric"><div class="metric-title">${m.name}</div><div class="metric-sub">実測：${m.observed}</div><table><thead><tr><th>設定</th>${[1,2,3,4,5,6].map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody><tr><td>基準値</td>${m.refs.map(x=>`<td>${x}</td>`).join('')}</tr></tbody></table></div>`).join('');
 }
-function downloadData(){
- const data=Object.fromEntries(ids.map(id=>[id,$(id).value]));
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='mh-sunbreak-setting-data.json';a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-$('exportBtn').addEventListener('click',downloadData);
-$('importBtn').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',e=>{
- const f=e.target.files[0];if(!f)return;
- const reader=new FileReader();
- reader.onload=()=>{try{load(JSON.parse(reader.result));alert('データを読み込みました');}catch(err){alert('JSONを読み込めませんでした');}};
- reader.readAsText(f);e.target.value='';
-});
-$('resetBtn').addEventListener('click',()=>{
- if(!confirm('入力データをすべてリセットしますか？'))return;
- ids.forEach(id=>$(id).value='0');
- save();compute();
-});
-ids.forEach(id=>{
- const el=$(id);if(!el)return;
- const update=()=>{compute();save()};
- el.addEventListener('input',update);el.addEventListener('change',update);
-});
-
-// すべての数値欄に押しやすい＋／－ボタンを付ける
-document.querySelectorAll('input[type="number"]').forEach(input=>{
- const wrap=document.createElement('div');wrap.className='stepper';
- input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
- const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','1減らす');
- const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','1増やす');
- wrap.insertBefore(minus,input);wrap.appendChild(plus);
- const step=Number(input.step)>0?Number(input.step):1,min=input.min===''?0:Number(input.min),max=input.max===''?Infinity:Number(input.max);
- const change=delta=>{
-  const current=Number(input.value||0),next=Math.min(max,Math.max(min,current+delta));
-  input.value=String(next);input.dispatchEvent(new Event('input',{bubbles:true}));
-  input.dispatchEvent(new Event('change',{bubbles:true}));
- };
- minus.addEventListener('click',()=>change(-step));plus.addEventListener('click',()=>change(step));
- // 長押しで連続入力（通常の1タップ動作はそのまま）
- [[minus,-step],[plus,step]].forEach(([btn,delta])=>{
-  let holdTimer=null,repeatTimer=null;
-  const stop=()=>{clearTimeout(holdTimer);clearInterval(repeatTimer);holdTimer=null;repeatTimer=null;};
-  btn.addEventListener('pointerdown',()=>{
-   holdTimer=setTimeout(()=>{repeatTimer=setInterval(()=>change(delta),115);},420);
-  });
-  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
- });
- input.setAttribute('inputmode','numeric');
-});
-
-// 目次・前後移動：片手で入力セクションを移動できるようにする
-const navSections = [
- ['result','推測結果'],['basic','基本初当たり'],['rare','レア役からのBZ'],['cycles','規定周期・CZ種別'],
- ['direct','猛焔一閃直撃'],['table','BZシナリオ・テーブル'],['quests','クエスト成功期待度'],
- ['hints','設定示唆・確定演出'],['data','データ管理']
-];
-let currentSection = 'result';
-const tocBackdrop = $('tocBackdrop');
-$('tocGrid').innerHTML = navSections.map((item,i)=>
- `<button class="toc-link" type="button" data-target="${item[0]}"><span class="toc-num">${i+1}</span><span>${item[1]}</span></button>`
-).join('');
-function goSection(id){
- const target=$(id);
- if(!target)return;
- target.scrollIntoView({behavior:'smooth',block:'start'});
- currentSection=id;
- closeToc();
- updateNavState();
-}
-function closeToc(){
- tocBackdrop.classList.remove('open');
- tocBackdrop.setAttribute('aria-hidden','true');
-}
-function updateNavState(){
- const idx=Math.max(0,navSections.findIndex(x=>x[0]===currentSection));
- $('prevSection').disabled=idx===0;
- $('nextSection').disabled=idx===navSections.length-1;
- $('tocProgress').textContent=`${idx+1} / ${navSections.length}　${navSections[idx][1]}`;
- document.querySelectorAll('.toc-link').forEach(b=>b.classList.toggle('active',b.dataset.target===currentSection));
-}
-$('tocOpen').addEventListener('click',()=>{
- tocBackdrop.classList.add('open');tocBackdrop.setAttribute('aria-hidden','false');updateNavState();
-});
-$('tocClose').addEventListener('click',closeToc);
-tocBackdrop.addEventListener('click',e=>{if(e.target===tocBackdrop)closeToc();});
-$('tocGrid').addEventListener('click',e=>{
- const b=e.target.closest('[data-target]');if(b)goSection(b.dataset.target);
-});
-$('resultJump').addEventListener('click',()=>goSection('result'));
-$('prevSection').addEventListener('click',()=>{
- const i=navSections.findIndex(x=>x[0]===currentSection);if(i>0)goSection(navSections[i-1][0]);
-});
-$('nextSection').addEventListener('click',()=>{
- const i=navSections.findIndex(x=>x[0]===currentSection);if(i<navSections.length-1)goSection(navSections[i+1][0]);
-});
-if('IntersectionObserver' in window){
- const observer=new IntersectionObserver(entries=>{
-  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-  if(visible.length){currentSection=visible[0].target.id;updateNavState();}
- },{rootMargin:'-15% 0px -65% 0px',threshold:[0,.1,.25,.5]});
- navSections.forEach(([id])=>{const el=$(id);if(el)observer.observe(el);});
-}
-updateNavState();
-
-try{const old=JSON.parse(localStorage.getItem('mhSunbreakData')||'{}');load(old);}catch(e){compute();}
+function save(){try{localStorage.setItem('mhSunbreakData',JSON.stringify(Object.fromEntries(ids.map(id=>[id,$(id).value]))));$('saveState').textContent='✓ このブラウザに自動保存済み'}catch(e){$('saveState').textContent='自動保存できません。データを書き出して保存してください。'}}
+function load(o){ids.forEach(id=>{if(o&&o[id]!==undefined)$(id).value=o[id]});compute();save()}
+function exportData(){const blob=new Blob([JSON.stringify(Object.fromEntries(ids.map(id=>[id,$(id).value])),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mh-sunbreak-setting-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportBtn').onclick=exportData;$('importBtn').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{load(JSON.parse(r.result));alert('データを読み込みました')}catch(_){alert('JSONを読み込めませんでした')}};r.readAsText(f);e.target.value=''};
+$('resetBtn').onclick=()=>{if(!confirm('入力データをすべてリセットしますか？'))return;ids.forEach(id=>$(id).value='0');save();compute()};
+ids.forEach(id=>{const el=$(id);el.addEventListener('input',()=>{compute();save()});el.addEventListener('change',()=>{compute();save()})});
+document.querySelectorAll('input[type=number]').forEach(input=>{const wrap=document.createElement('div');wrap.className='stepper';input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);for(const [symbol,delta] of [['−',-1],['+',1]]){const b=document.createElement('button');b.type='button';b.textContent=symbol;b.setAttribute('aria-label',delta>0?'1増やす':'1減らす');wrap.insertBefore(b,delta<0?input:null);if(delta>0)wrap.appendChild(b);b.onclick=()=>{input.value=String(Math.max(0,Number(input.value||0)+delta));input.dispatchEvent(new Event('input',{bubbles:true}))};let timer,repeat;b.addEventListener('pointerdown',()=>{timer=setTimeout(()=>repeat=setInterval(()=>b.click(),120),450)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(timer);clearInterval(repeat)}))}input.setAttribute('inputmode','numeric')});
+function setTab(detail){$('inputPanel').classList.toggle('active',!detail);$('detailPanel').classList.toggle('active',detail);$('tabInput').classList.toggle('active',!detail);$('tabDetail').classList.toggle('active',detail);$('tabInput').setAttribute('aria-selected',String(!detail));$('tabDetail').setAttribute('aria-selected',String(detail));window.scrollTo({top:0,behavior:'smooth'})}
+$('tabInput').onclick=()=>setTab(false);$('tabDetail').onclick=()=>setTab(true);$('dockTop').onclick=()=>setTab(false);$('dockDetails').onclick=()=>setTab(true);$('dockResult').onclick=()=>{setTab(false);setTimeout(()=>$('result').scrollIntoView({behavior:'smooth'}),80)};
+try{load(JSON.parse(localStorage.getItem('mhSunbreakData')||'{}'))}catch(e){compute()}
 </script>
-</body>
-</html>
+</body></html>
