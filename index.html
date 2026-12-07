@@ -165,6 +165,193 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
     }
 }
 
+
+/* =====================================
+   設定差一覧・スマホ最適化デザイン
+   ===================================== */
+
+#settingDiffTables {
+    width: 100%;
+    min-width: 0;
+}
+
+#settingDiffTables .diff-section {
+    margin-top: 12px;
+}
+
+#settingDiffTables .diff-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0 12px;
+}
+
+#settingDiffTables .diff-section-heading h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #24434b;
+}
+
+#settingDiffTables .diff-count {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    color: #6d858b;
+    background: #edf3f4;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+#settingDiffTables .diff-card-list {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 11px;
+}
+
+#settingDiffTables .diff-item-card {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e0e9eb;
+    border-radius: 15px;
+    background: linear-gradient(145deg,#ffffff,#f8fbfc);
+    box-shadow: 0 4px 13px #163b430a;
+}
+
+#settingDiffTables .diff-item-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 27px;
+    margin-bottom: 10px;
+    color: #203b44;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+#settingDiffTables .diff-item-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 27px;
+    height: 25px;
+    border-radius: 8px;
+    background: #e9f2f2;
+    color: #477077;
+    font-size: 10px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+}
+
+#settingDiffTables .diff-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px;
+}
+
+#settingDiffTables .diff-value {
+    min-width: 0;
+    min-height: 63px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px 3px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+#settingDiffTables .diff-setting-label {
+    font-size: 10px;
+    font-weight: 750;
+    opacity: .78;
+}
+
+#settingDiffTables .diff-value-number {
+    font-size: clamp(14px,4vw,18px);
+    line-height: 1.2;
+    font-weight: 850;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+}
+
+/* 設定別カラー */
+#settingDiffTables .s1 {
+    background: #eef1f4;
+    border-color: #e0e5e9;
+    color: #53616e;
+}
+#settingDiffTables .s2 {
+    background: #e9f2fa;
+    border-color: #d8e7f5;
+    color: #376e9b;
+}
+#settingDiffTables .s3 {
+    background: #e8f4f1;
+    border-color: #d5eae3;
+    color: #33796c;
+}
+#settingDiffTables .s4 {
+    background: #fbf2df;
+    border-color: #f0e3c3;
+    color: #9a7129;
+}
+#settingDiffTables .s5 {
+    background: #f9eade;
+    border-color: #f0d9c7;
+    color: #a65e31;
+}
+#settingDiffTables .s6 {
+    background: #f8e8e8;
+    border-color: #efd5d5;
+    color: #a94c4c;
+}
+
+#settingDiffTables .diff-footnote {
+    margin-top: 14px;
+    line-height: 1.7;
+    padding: 10px 11px;
+    background: #f2f6f7;
+    border-radius: 10px;
+}
+
+/* PCでは2列配置 */
+@media(min-width:700px) {
+    #settingDiffTables .diff-card-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 13px;
+    }
+
+    #settingDiffTables .diff-item-card {
+        padding: 14px;
+    }
+}
+
+/* 小型スマホ */
+@media(max-width:360px) {
+    #settingDiffTables .diff-item-card {
+        padding: 9px;
+    }
+
+    #settingDiffTables .diff-values-grid {
+        gap: 5px;
+    }
+
+    #settingDiffTables .diff-value {
+        min-height: 57px;
+    }
+
+    #settingDiffTables .diff-value-number {
+        font-size: 14px;
+    }
+
+    #settingDiffTables .diff-item-head {
+        font-size: 12px;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -495,32 +682,48 @@ function renderSettingDiffs(){
         );
     });
 
-    const htmlRows=rows.map(row=>`
-        <tr>
-            <td>${row.name}</td>
-            ${row.values.map(x=>`<td>${x}</td>`).join('')}
-        </tr>
+    const settingColors = [
+        's1','s2','s3','s4','s5','s6'
+    ];
+
+    const cards = rows.map((row,index)=>`
+        <article class="diff-item-card">
+            <div class="diff-item-head">
+                <span class="diff-item-index">
+                    ${String(index+1).padStart(2,'0')}
+                </span>
+                <strong>${row.name}</strong>
+            </div>
+
+            <div class="diff-values-grid">
+                ${row.values.map((value,i)=>`
+                    <div class="diff-value ${settingColors[i]}">
+                        <span class="diff-setting-label">
+                            設定${i+1}
+                        </span>
+                        <strong class="diff-value-number">
+                            ${value}
+                        </strong>
+                    </div>
+                `).join('')}
+            </div>
+        </article>
     `).join('');
 
     $('settingDiffTables').innerHTML=`
         <div class="diff-section">
-            <h3>設定差のある項目</h3>
-            <div class="diff-scroll">
-                <table class="diff-table">
-                    <thead>
-                        <tr>
-                            <th>判別項目</th>
-                            ${settings.map(x=>`<th>設定${x}</th>`).join('')}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${htmlRows}
-                    </tbody>
-                </table>
+            <div class="diff-section-heading">
+                <h3>設定差のある項目</h3>
+                <span class="diff-count">
+                    ${rows.length} ITEMS
+                </span>
+            </div>
+            <div class="diff-card-list">
+                ${cards}
             </div>
         </div>
-        <p class="hint">
-            数値は設定1〜6の順です。
+        <p class="hint diff-footnote">
+            設定1〜6の数値を項目ごとに比較できます。
             猛焔一閃直撃は弱・強レア役契機を分けて表示しています。
         </p>
     `;
