@@ -352,6 +352,93 @@ footer{font-size:10px;color:var(--muted);padding:8px 4px 18px}
     }
 }
 
+
+/* クエスト成功期待度・個別カラー */
+#questInputs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.quest-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid;
+  border-radius: 12px;
+}
+
+.quest-card-title {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.quest-card-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.quest-card .field {
+  min-width: 0;
+}
+
+.quest-card .field label {
+  font-size: 12px;
+}
+
+.quest-card input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* QUEST（青） */
+.quest-card-0 {
+  background: #e8f1ff;
+  border-color: #5795e8;
+}
+.quest-card-0 .quest-card-title { color: #245da8; }
+
+/* QUEST（黄） */
+.quest-card-1 {
+  background: #fff8dc;
+  border-color: #e2bd45;
+}
+.quest-card-1 .quest-card-title { color: #987300; }
+
+/* ライゼクス：青寄りの青緑 */
+.quest-card-2 {
+  background: #e0f4f7;
+  border-color: #45a9bd;
+}
+.quest-card-2 .quest-card-title { color: #176b7d; }
+
+/* セルレギオス */
+.quest-card-3 {
+  background: #e8f5e9;
+  border-color: #65ad70;
+}
+.quest-card-3 .quest-card-title { color: #28723a; }
+
+/* オロミドロ亜種 */
+.quest-card-4 {
+  background: #fff0df;
+  border-color: #e69a48;
+}
+.quest-card-4 .quest-card-title { color: #a45b12; }
+
+/* テオ・テスカトル */
+.quest-card-5 {
+  background: #ffebeb;
+  border-color: #df7777;
+}
+.quest-card-5 .quest-card-title { color: #a83232; }
+
+@media (min-width: 620px) {
+  #questInputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 </style>
 </head>
 <body>
@@ -428,7 +515,20 @@ const qP=[
 ];
 const rareDefs=[['弱レア役・通常',weak],['弱レア役・高確',weakHi],['弱レア役・超高確',weakX],['強レア役・通常',strong],['強レア役・高確',strongHi]];
 $('rareInputs').innerHTML=rareDefs.map((x,i)=>`<div><h3>${x[0]}</h3><div class="grid"><div class="field"><label>成立回数</label><input id="r${i}n" type="number" min="0" value="0"></div><div class="field"><label>BZ当選回数</label><input id="r${i}w" type="number" min="0" value="0"></div></div></div>`).join('');
-$('questInputs').innerHTML=qNames.map((x,i)=>`<div class="field"><label>${x} 発展回数</label><input id="q${i}n" type="number" min="0" value="0"></div><div class="field"><label>${x} AT成功回数</label><input id="q${i}w" type="number" min="0" value="0"></div>`).join('');
+$('questInputs').innerHTML=qNames.map((x,i)=>`
+<div class="quest-card quest-card-${i}">
+  <div class="quest-card-title">${x}</div>
+  <div class="quest-card-fields">
+    <div class="field">
+      <label>発展回数</label>
+      <input id="q${i}n" type="number" min="0" value="0">
+    </div>
+    <div class="field">
+      <label>AT成功回数</label>
+      <input id="q${i}w" type="number" min="0" value="0">
+    </div>
+  </div>
+</div>`).join('');
 const ids=['games','bz','fuk','at','cy1','cy2','cy3','cy4','cy5','cyBZ','cyFuk','mouWeak','mouStrong','scE','scN','tb1','tb1N','tb7','tb7N','screenWeak','screenStrong','screenTotal','min2','min3','min4','min5','min6','not2','not3',...rareDefs.flatMap((_,i)=>['r'+i+'n','r'+i+'w']),...qNames.flatMap((_,i)=>['q'+i+'n','q'+i+'w'])];
 function logChoose(n,k){let s=0;for(let i=1;i<=k;i++)s+=Math.log((n-i+1)/i);return s}
 function binomLL(n,k,p){if(k>n)return -Infinity;if(!n)return 0;p=Math.min(.999999,Math.max(.000001,p));return logChoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p)}
